@@ -1,0 +1,670 @@
+/* =========================
+   General
+   ========================= */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #fff;
+}
+
+.container {
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* =========================
+   Header
+   ========================= */
+header {
+  width: 100%;
+  min-height: 500px;
+  padding-top: 3em;
+}
+
+#home header {
+  background: no-repeat lightgrey url("images/Cliff_rock.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+#activities header {
+  background: no-repeat lightgrey url("images/runfly.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+#contact header {
+  background: no-repeat lightgrey url("images/Cliff_rock.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+#cliffs header {
+  background: no-repeat lightgrey url("images/forest_cliff-2.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* =========================
+   Main Header (sticky + responsive)
+   學同學:sticky-top + 漢堡按鈕手機版選單
+   ========================= */
+.main-header {
+  background-color: rgba(255, 255, 255, 0.78);
+  width: 960px;
+  max-width: 100%;
+  min-height: 110px;
+  margin: 2em auto 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+/* Sticky 版主選單 (捲動時黏在頂部) */
+.main-header.sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  margin: 0 auto;
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+   Logo
+   ========================= */
+.logo {
+  display: flex;
+  align-items: center;
+  padding: 0 30px;
+}
+
+.logo h3 {
+  margin: 0;
+  font-size: 3em;
+}
+
+/* =========================
+   Navigation
+   ========================= */
+.main-menu {
+  display: flex;
+  align-items: center;
+}
+
+.main-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+.main-menu ul li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  padding: 20px;
+  display: block;
+}
+
+.main-menu ul li a:hover {
+  background-color: #bde36a;
+}
+
+.main-menu .active a {
+  background-color: #9acb3c;
+  color: #fff;
+}
+
+/* Hamburger toggle (手機版才顯示) */
+.nav-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  padding: 10px 20px;
+  cursor: pointer;
+  margin-left: auto;
+  align-self: center;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background: #333;
+  margin: 5px 0;
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* =========================
+   Main Content
+   ========================= */
+main {
+  width: 90%;
+  margin: 40px auto;
+}
+
+main h1,
+main h2 {
+  color: #7aa119;
+}
+
+/* =========================
+   Clock
+   ========================= */
+#timeofday {
+  background-color: #f0f0f0;
+  text-align: center;
+  padding: 10px;
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #333;
+}
+
+/* =========================
+   Partners 區塊 (學同學: 獨立 section + 底色)
+   ========================= */
+.partners-section {
+  background-color: #6b9bc2;
+  padding: 30px 0;
+  margin-top: 40px;
+}
+
+.partners {
+  width: 90%;
+  margin: 0 auto;
+}
+
+.partners ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.partners ul li {
+  display: inline-block;
+}
+
+.partners ul li img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  padding: 4px;
+  background-color: #fff;
+}
+
+/* =========================
+   Activities Table
+   ========================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  border: 1px solid #ccc;
+}
+
+table caption {
+  background-color: #852B1B;
+  color: #fff;
+  font-size: 1.2em;
+  font-weight: bold;
+  padding: 12px;
+  text-align: center;
+}
+
+table th {
+  background-color: #4a5fa5;
+  color: #fff;
+  padding: 12px 10px;
+  text-align: center;
+  font-weight: bold;
+  border: 1px solid #ccc;
+}
+
+table td {
+  padding: 12px 10px;
+  border: 1px solid #ccc;
+  text-align: center;
+}
+
+table tbody td:first-child {
+  background-color: #b8cce4;
+  font-weight: bold;
+  color: #333;
+}
+
+table tbody tr:hover {
+  background-color: #e8f0d8;
+}
+
+/* =========================
+   Activity Table - jQuery
+   ========================= */
+td.selectable {
+  cursor: pointer;
+}
+
+td.selected {
+  background-color: #9acb3c;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* =========================
+   Display Selected Box
+   ========================= */
+#activities main #displaySelected {
+  visibility: hidden;
+  margin: 0 auto;
+  width: 600px;
+  max-width: 100%;
+  border: 2px solid #9ed034;
+  padding: 0.75em;
+}
+
+#activities main #displaySelected #result,
+#activities main #displaySelected #sendinfo {
+  display: inline-block;
+  margin: 0;
+  vertical-align: top;
+}
+
+#activities main #result {
+  min-height: 50px;
+  width: 300px;
+  max-width: 100%;
+  padding: 0;
+}
+
+#activities main #result h4 {
+  margin-bottom: 1em;
+  font-size: 1.15em;
+}
+
+#activities main #displaySelected #sendinfo input[type="email"] {
+  width: 200px;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#activities main #displaySelected #sendinfo button {
+  background-color: #7aa119;
+  color: #fff;
+  border: 0;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#activities main #displaySelected #sendinfo button:hover {
+  background-color: #9acb3c;
+}
+
+/* =========================
+   Cliffs
+   ========================= */
+.cliff-sites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.cliff-card {
+  width: 45%;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.cliff-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.cliff-card img:hover {
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.cliff-card h2 {
+  font-size: 1.3em;
+  color: #333;
+  padding: 12px 16px 0;
+}
+
+.cliff-card p {
+  padding: 8px 16px 16px;
+  color: #555;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+/* =========================
+   Contact Page
+   ========================= */
+.contactinfo {
+  margin: 20px 0;
+}
+
+form {
+  margin-top: 30px;
+}
+
+fieldset {
+  padding: 20px;
+  border: 1px solid #ccc;
+}
+
+.textbox,
+.radios,
+.selectmenu,
+.commentbox,
+.randomcode,
+.button {
+  margin-bottom: 20px;
+}
+
+.textbox label {
+  display: block;
+  margin-top: 10px;
+}
+
+.textbox input,
+.selectmenu select,
+.commentbox textarea {
+  width: 100%;
+  max-width: 500px;
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+.randomcode input {
+  width: 260px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  vertical-align: middle;
+}
+
+/* =========================
+   Random Code
+   ========================= */
+#codes {
+  display: inline-block;
+  margin: 0 0 0 10px;
+  padding: 8px 12px;
+  min-width: 110px;
+  background-color: #eee;
+  color: #000;
+  font-weight: bold;
+  letter-spacing: 2px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+/* =========================
+   Button
+   ========================= */
+.button input {
+  background-color: #ccc;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+}
+
+.button input:hover {
+  background-color: #ccc;
+}
+
+/* =========================
+   Footer
+   ========================= */
+footer {
+  margin-top: 40px;
+}
+
+#nondisclaimer {
+  background-color: #f5f5f5;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.copy {
+  float: left;
+}
+
+.social {
+  float: right;
+}
+
+#disclaimer {
+  background-color: #e8f0d8;
+  padding: 15px;
+  text-align: center;
+}
+
+/* =========================
+   Social Media Icons
+   ========================= */
+.social a {
+  display: inline-block;
+  color: white;
+  text-align: center;
+  padding: 12px 14px;
+  text-decoration: none;
+  font-size: 22px;
+}
+
+.social a.fa-facebook {
+  background-color: #3b5998;
+  border-radius: 50%;
+}
+
+.social a.fa-twitter {
+  background-color: #1da1f2;
+  border-radius: 50%;
+}
+
+.social a.fa-instagram {
+  background-color: #c13584;
+  border-radius: 50%;
+}
+
+.social a.fa-facebook:hover {
+  background-color: #2d4373;
+}
+
+.social a.fa-twitter:hover {
+  background-color: #0d8ecf;
+}
+
+.social a.fa-instagram:hover {
+  background-color: #8a1a5a;
+}
+
+/* =========================
+   Lightbox
+   ========================= */
+.backdrop {
+  z-index: 100;
+  opacity: 0;
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+.box {
+  z-index: 101;
+  position: fixed;
+  display: none;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 680px;
+  max-width: 92%;
+  background: #2b2b2b;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.8);
+}
+
+.box img {
+  width: 100%;
+  border-radius: 4px;
+  display: block;
+}
+
+.box .caption {
+  color: #ccc;
+  text-align: center;
+  margin: 10px 0 0;
+  font-size: 0.95em;
+  letter-spacing: 1px;
+}
+
+.close {
+  color: #fff;
+  float: right;
+  cursor: pointer;
+  font-size: 1.1em;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.close:hover {
+  color: #9acb3c;
+}
+
+/* =========================
+   RESPONSIVE - Medium (≤ 991px)
+   學同學加的 @media 斷點
+   ========================= */
+@media (max-width: 991px) {
+  header {
+    min-height: 300px;
+    padding-top: 1em;
+  }
+
+  .main-header {
+    width: 100%;
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 1em auto 0 auto;
+  }
+
+  .logo {
+    padding: 10px 20px;
+    flex: 1;
+  }
+
+  .logo h3 {
+    font-size: 2em;
+  }
+
+  /* 顯示漢堡按鈕 */
+  .nav-toggle {
+    display: block;
+    position: absolute;
+    top: 18px;
+    right: 12px;
+  }
+
+  .main-header .main-menu {
+    width: 100%;
+    display: none;
+  }
+
+  .main-header.nav-open .main-menu {
+    display: block;
+  }
+
+  .main-menu ul {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .main-menu ul li {
+    width: 100%;
+    border-top: 1px solid #ddd;
+  }
+
+  .main-menu ul li a {
+    padding: 14px 20px;
+  }
+
+  .cliff-card {
+    width: 100%;
+  }
+
+  #activities main #displaySelected {
+    width: 100%;
+  }
+}
+
+/* =========================
+   RESPONSIVE - Small (≤ 575px)
+   ========================= */
+@media (max-width: 575px) {
+  header {
+    min-height: 220px;
+  }
+
+  main {
+    width: 95%;
+    margin: 20px auto;
+  }
+
+  .logo h3 {
+    font-size: 1.6em;
+  }
+
+  .partners ul li img {
+    width: 80px;
+    height: 80px;
+  }
+
+  table th,
+  table td {
+    padding: 8px 6px;
+    font-size: 0.9em;
+  }
+
+  .copy,
+  .social {
+    float: none;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .textbox input,
+  .selectmenu select,
+  .commentbox textarea,
+  .randomcode input {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #codes {
+    display: block;
+    margin: 10px 0 0 0;
+  }
+}
